@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Make Rose Toner</title>
+    <!-- We will use Times New Roman as requested -->
+    <style>
+        :root {
+            /* New theme colors based on the "Group Pink" screenshots */
+            --brand-pink: #a91079;
+            --brand-light-pink: #f8cde8;
+            --brand-beige: #fffbeb;
+            --brand-cream: #fdf6fb;
+            --brand-dark: #333;
+            --font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--brand-cream);
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--brand-pink);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background-color: var(--brand-pink);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--brand-light-pink);
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .app-main {
+            padding: 2rem;
+        }
+
+        /* Animation Stage */
+        .animation-stage {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background-color: var(--brand-beige);
+            border-radius: 12px;
+            border: 1px solid var(--brand-light-pink);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage-element {
+            position: absolute;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            opacity: 0;
+            transform: scale(0.5);
+            font-size: 5rem; /* Emojis as visuals */
+        }
+        
+        /* Specific element positions */
+        .elem-water { top: 30%; left: 15%; }
+        .elem-rose { top: 30%; left: 35%; }
+        .elem-pot { top: 40%; left: 25%; font-size: 7rem; }
+        .elem-filter { top: 30%; left: 65%; }
+        .elem-hydrosol { top: 50%; left: 65%; font-size: 6rem; color: #fdcdea;}
+        
+        .elem-hydrosol-mix { top: 40%; left: 20%; font-size: 6rem; color: #fdcdea;}
+        .elem-glycerin { top: 20%; left: 45%; }
+        .elem-mixed-toner { top: 40%; left: 60%; font-size: 7rem; color: #fcaadf;}
+
+        .elem-toner-ph { top: 40%; left: 30%; font-size: 7rem; color: #fcaadf;}
+        .elem-ph-paper { top: 20%; left: 60%; font-size: 4rem; }
+        .elem-citric-acid { top: 20%; left: 75%; }
+        
+        .elem-final-toner { top: 40%; left: 25%; font-size: 7rem; color: #fba0da;}
+        .elem-top-up-water { top: 20%; left: 50%; }
+        .elem-final-bottle { top: 35%; left: 65%; font-size: 6rem; }
+        
+        .elem-finished { top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 5rem; }
+
+        /* Step Instructions */
+        .step-instructions {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            min-height: 100px;
+        }
+
+        .step-instructions h2 {
+            font-size: 1.75rem;
+            color: var(--brand-pink);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-instructions p {
+            font-size: 1.25rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .nav-buttons button {
+            font-family: var(--font-family);
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: var(--brand-pink);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(169, 16, 121, 0.3);
+        }
+
+        .nav-buttons button:hover:not(:disabled) {
+            background-color: #830c5e;
+            box-shadow: 0 6px 15px rgba(169, 16, 121, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .nav-buttons button:disabled {
+            background-color: #c0c0c0;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Animation States */
+        .stage-element.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Step 1 Animation */
+        .elem-water.infused, .elem-rose.infused {
+            transform: scale(0.8) translate(70%, 50%);
+        }
+        .elem-pot.full {
+            color: #fecdea; /* Rose water color */
+        }
+        .elem-pot.filtered {
+            transform: scale(1) translateX(150%);
+        }
+        
+        /* Step 2 Animation */
+        .elem-hydrosol-mix.mixed, .elem-glycerin.mixed {
+            transform: scale(0.8) translate(160%, 50%);
+        }
+
+        /* Step 3 Animation */
+        .elem-ph-paper.dipped {
+            transform: scale(1) translate(-60%, 100%);
+            color: #ffaa00; /* Example "bad" pH */
+        }
+        .elem-citric-acid.dropping {
+            transform: scale(1) translate(-20%, 150%);
+            opacity: 0;
+        }
+        .elem-ph-paper.good {
+            transform: scale(1) translate(-60%, 100%);
+            color: #aaff00; /* Example "good" pH */
+        }
+        
+        /* Step 4 Animation */
+        .elem-top-up-water.dropping {
+            transform: scale(1) translate(100%, 100%);
+            opacity: 0;
+        }
+        .elem-final-toner.bottled {
+            transform: scale(0.2) translate(180%, -50%);
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Rose Toner Formulation 🌹💦</h1>
+        </header>
+        <main class="app-main">
+            <!-- Animation stage where visuals appear -->
+            <div class="animation-stage" id="animationStage">
+                <!-- Step 0: Welcome -->
+                <div class="stage-element elem-finished" data-step="0">👩‍🔬 🌹 ✨</div>
+                
+                <!-- Step 1: Hydrosol Extraction -->
+                <div class="stage-element elem-water" data-step="1">💧</div>
+                <div class="stage-element elem-rose" data-step="1">🌹</div>
+                <div class="stage-element elem-pot" data-step="1">🍲</div>
+                <div class="stage-element elem-filter" data-step="1">🥅</div>
+                <div class="stage-element elem-hydrosol" data-step="1">🥣</div>
+
+                <!-- Step 2: Mixing -->
+                <div class="stage-element elem-hydrosol-mix" data-step="2">🥣</div>
+                <div class="stage-element elem-glycerin" data-step="2">🧴</div>
+                <div class="stage-element elem-mixed-toner" data-step="2">🏺</div>
+
+                <!-- Step 3: pH Adjustment -->
+                <div class="stage-element elem-toner-ph" data-step="3">🏺</div>
+                <div class="stage-element elem-ph-paper" data-step="3">📃</div>
+                <div class="stage-element elem-citric-acid" data-step="3">💧</div>
+                
+                <!-- Step 4: Finishing & Bottling -->
+                <div class="stage-element elem-final-toner" data-step="4">🏺</div>
+                <div class="stage-element elem-top-up-water" data-step="4">💧</div>
+                <div class="stage-element elem-final-bottle" data-step="4">🧴</div>
+                
+                <!-- Step 5: Finish -->
+                <div class="stage-element elem-finished" data-step="5">🎉</div>
+            </div>
+
+            <!-- Step-by-step instructions -->
+            <div class="step-instructions">
+                <h2 id="stepTitle">Welcome!</h2>
+                <p id="stepDescription">Ready to make some Rose Toner? Click "Next" to start! 🤔</p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-buttons">
+                <button id="prevBtn" disabled>⬅️ Previous</button>
+                <button id="nextBtn">Next ➡️</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const steps = [
+                // Step 0: Welcome
+                {
+                    title: "Welcome! 🤔",
+                    description: "Ready to make your 'Rose Toner Formulation'? Click 'Next' to start!",
+                    animation: () => {
+                        showElements([
+                            { el: '.elem-finished[data-step="0"]' }
+                        ]);
+                    }
+                },
+                
+                // Step 1: Hydrosol Extraction
+                {
+                    title: "Step 1: Hydrosol Extraction 🌹🔥",
+                    description: "Heat distilled water, add rose petals, and steep. Then, cool and filter.",
+                    animation: () => {
+                        // 1. Show water, rose, and pot
+                        showElements([
+                            { el: '.elem-water[data-step="1"]' },
+                            { el: '.elem-rose[data-step="1"]' },
+                            { el: '.elem-pot[data-step="1"]', delay: 500 }
+                        ]);
+                        
+                        // 2. Animate ingredients moving into pot
+                        setTimeout(() => {
+                            document.querySelector('.elem-water[data-step="1"]').classList.add('infused');
+                            document.querySelector('.elem-rose[data-step="1"]').classList.add('infused');
+                            document.querySelector('.elem-pot[data-step="1"]').classList.add('full');
+                        }, 1000);
+                        
+                        // 3. Animate filtering
+                        setTimeout(() => {
+                            document.querySelector('.elem-pot[data-step="1"]').classList.add('filtered');
+                            showElements([
+                                { el: '.elem-filter[data-step="1"]', delay: 500 },
+                                { el: '.elem-hydrosol[data-step="1"]', delay: 1000 }
+                            ]);
+                        }, 2000);
+                    }
+                },
+
+                // Step 2: Mixing
+                {
+                    title: "Step 2: Mixing 🥣 + 🧴",
+                    description: "Combine your new rose water (hydrosol) with the measured amount of Glycerin.",
+                    animation: () => {
+                        // 1. Show hydrosol and glycerin
+                        showElements([
+                            { el: '.elem-hydrosol-mix[data-step="2"]' },
+                            { el: '.elem-glycerin[data-step="2"]' },
+                        ]);
+                        
+                        // 2. Animate mixing
+                        setTimeout(() => {
+                            document.querySelector('.elem-hydrosol-mix[data-step="2"]').classList.add('mixed');
+                            document.querySelector('.elem-glycerin[data-step="2"]').classList.add('mixed');
+                            
+                            // 3. Show mixed toner
+                            showElements([
+                                { el: '.elem-mixed-toner[data-step="2"]', delay: 800 }
+                            ]);
+                        }, 1000);
+                    }
+                },
+                
+                // Step 3: pH Adjustment
+                {
+                    title: "Step 3: pH Adjustment 📃💧",
+                    description: "Check the pH. Add citric acid solution dropwise to reach the target pH of 4.5-5.5.",
+                    animation: () => {
+                        // 1. Show toner and pH paper
+                        showElements([
+                            { el: '.elem-toner-ph[data-step="3"]' },
+                            { el: '.elem-ph-paper[data-step="3"]', delay: 500 }
+                        ]);
+                        
+                        // 2. Animate pH check (bad)
+                        const phPaper = document.querySelector('.elem-ph-paper[data-step="3"]');
+                        setTimeout(() => {
+                            phPaper.classList.add('dipped');
+                        }, 1000);
+                        
+                        // 3. Animate adding acid
+                        setTimeout(() => {
+                            showElements([{ el: '.elem-citric-acid[data-step="3"]' }]);
+                            document.querySelector('.elem-citric-acid[data-step="3"]').classList.add('dropping');
+                        }, 2000);
+                        
+                        // 4. Animate pH check (good)
+                        setTimeout(() => {
+                            phPaper.classList.remove('dipped');
+                            phPaper.classList.add('good');
+                        }, 3000);
+                    }
+                },
+
+                // Step 4: Finishing & Bottling
+                {
+                    title: "Step 4: Finishing & Bottling 🏺➡️🧴",
+                    description: "Top up the batch with distilled water to the final volume. Check pH again, then bottle!",
+                    animation: () => {
+                        // 1. Show toner and top-up water
+                        showElements([
+                            { el: '.elem-final-toner[data-step="4"]' },
+                            { el: '.elem-top-up-water[data-step="4"]', delay: 300 }
+                        ]);
+                        
+                        // 2. Animate dropping water
+                        setTimeout(() => {
+                            document.querySelector('.elem-top-up-water[data-step="4"]').classList.add('dropping');
+                        }, 1000);
+
+                        // 3. Animate bottling
+                        setTimeout(() => {
+                            document.querySelector('.elem-final-toner[data-step="4"]').classList.add('bottled');
+                            showElements([
+                                { el: '.elem-final-bottle[data-step="4"]', delay: 500 }
+                            ]);
+                        }, 2000);
+                    }
+                },
+
+                // Step 5: Finish
+                {
+                    title: "All Done! 🎉",
+                    description: "Great job! Your Rose Toner is complete. Remember to store it in the refrigerator! 😉",
+                    animation: () => {
+                        showElements([
+                            { el: '.elem-finished[data-step="5"]' }
+                        ]);
+                    }
+                }
+            ];
+
+            let currentStep = 0;
+            const stage = document.getElementById('animationStage');
+            const titleEl = document.getElementById('stepTitle');
+            const descEl = document.getElementById('stepDescription');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+
+            function updateUI() {
+                const step = steps[currentStep];
+                
+                // Update text
+                titleEl.textContent = step.title;
+                descEl.textContent = step.description;
+
+                // Update buttons
+                prevBtn.disabled = (currentStep === 0);
+                nextBtn.disabled = (currentStep === steps.length - 1);
+                
+                // Clear stage
+                const allElements = document.querySelectorAll('.stage-element');
+                allElements.forEach(el => {
+                    el.className = el.className.replace(/ visible| infused| full| filtered| mixed| dipped| dropping| good| bottled/g, '');
+                    el.style.transitionDelay = '0s';
+                });
+
+                // Run animation
+                step.animation();
+            }
+            
+            // Helper function to show elements with optional delay
+            function showElements(elements) {
+                elements.forEach(item => {
+                    const el = document.querySelector(item.el);
+                    if (el) {
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, item.delay || 0);
+                    }
+                });
+            }
+
+            // Event Listeners
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < steps.length - 1) {
+                    currentStep++;
+                    updateUI();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+
+            // Initial load
+            updateUI();
+        });
+    </script>
+
+</body>
+</html>
